@@ -56,7 +56,8 @@ class TrainingPipeline():
 
         # 7. Start MLflow run
         with start_run(
-            tracking_uri=config.mlflow.tracking_uri, 
+            tracking_uri='http://localhost:5000',
+            #tracking_uri=config.mlflow.tracking_uri, 
             experiment_name=config.mlflow.experiment_name,
             ):
 

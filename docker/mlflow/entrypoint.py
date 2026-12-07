@@ -1,40 +1,21 @@
 import os
-import sys
-import subprocess
 import argparse
+import subprocess
 
 
-def get_database_uri():
+def get_backend_store_uri():
     """
-    Construct the PostgreSQL connection URI
-    using environment variables.
+    Retrieve the MLflow backend database URI.
     """
 
-    required_variables = [
-        "DB_USERNAME",
-        "DB_PASSWORD",
-        "DB_HOST",
-        "DB_NAME"
-    ]
+    backend_store_uri = os.getenv("MLFLOW_BACKEND_STORE_URI")
 
-    for variable in required_variables:
-        if not os.getenv(variable):
-            raise ValueError(
-                f"Missing environment variable: {variable}"
-            )
+    if not backend_store_uri:
+        raise ValueError(
+            "Missing environment variable: MLFLOW_BACKEND_STORE_URI"
+        )
 
-    username = os.environ["DB_USERNAME"]
-    password = os.environ["DB_PASSWORD"]
-    host = os.environ["DB_HOST"]
-    port = os.getenv("DB_PORT", "5432")
-    database = os.environ["DB_NAME"]
-
-    #the database password can contain special characters so this needs to be handled accordingly using sqlalchemy
-    
-    return (
-        f"postgresql+psycopg2://{username}:{password}"
-        f"@{host}:{port}/{database}"
-    )
+    return backend_store_uri
 
 
 def prepare_database():
@@ -42,7 +23,7 @@ def prepare_database():
     Initialise or upgrade the MLflow database schema.
     """
 
-    database_uri = get_database_uri()
+    backend_store_uri = get_backend_store_uri()
 
     print("Preparing MLflow database...")
 
@@ -51,7 +32,7 @@ def prepare_database():
             "mlflow",
             "db",
             "upgrade",
-            database_uri
+            backend_store_uri
         ],
         check=True
     )
@@ -64,16 +45,17 @@ def start_server():
     Start the MLflow tracking server.
     """
 
-    database_uri = get_database_uri()
+    backend_store_uri = get_backend_store_uri()
 
-    artifact_destination = os.getenv(
-        "MLFLOW_ARTIFACTS_DESTINATION"
-    )
+    artifacts_destination = os.getenv("MLFLOW_ARTIFACTS_DESTINATION")
 
-    if not artifact_destination:
-        raise ValueError(
-            "Missing MLFLOW_ARTIFACTS_DESTINATION"
-        )
+    if not artifacts_destination:
+        raise ValueError("Missing environment variable: MLFLOW_ARTIFACTS_DESTINATION")
+
+    allowed_hosts = os.getenv("MLFLOW_ALLOWED_HOSTS")
+
+    if not allowed_hosts:
+        raise ValueError("Missing environment variable: MLFLOW_ALLOWED_HOSTS")
 
     port = os.getenv("MLFLOW_PORT", "5000")
 
@@ -83,13 +65,15 @@ def start_server():
         "mlflow",
         "server",
         "--backend-store-uri",
-        database_uri,
+        backend_store_uri,
         "--artifacts-destination",
-        artifact_destination,
+        artifacts_destination,
         "--host",
         "0.0.0.0",
         "--port",
-        port
+        port,
+        "--allowed-hosts",
+        allowed_hosts
     ]
 
     os.execvp(command[0], command)
@@ -102,7 +86,7 @@ def main():
     parser.add_argument(
         "mode",
         choices=["prepare", "server"],
-        help="Execution mode"
+        help="Choose whether to prepare the database or start the MLflow server"
     )
 
     args = parser.parse_args()
