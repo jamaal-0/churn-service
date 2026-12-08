@@ -9,3 +9,19 @@ variable "environment" {
     type = string
     default = "production"
 }
+
+variable "api_image_tag" {
+    description = "The current tag for the Docker image"
+    type = string
+  
+}
+
+variable "mlflow_image_tag" {
+    description = "The current tag for the Docker image"
+    type = string
+}
+
+variable "github_repository" {
+    description = "Working GitHub repository"
+    type = string
+}
