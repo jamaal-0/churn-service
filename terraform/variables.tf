@@ -25,3 +25,22 @@ variable "github_repository" {
     description = "Working GitHub repository"
     type = string
 }
+
+variable "aws_cidr" {
+    description = "cidr block used for aws vpc"
+    type = string
+    default = "10.0.0.0/16"
+  
+}
+
+variable "db_name" {
+    type = string
+    default = "mlflow_db"
+  
+}
+
+variable "db_username" {
+    type = string
+    default = "mlflow_db_admin"
+  
+}
