@@ -13,7 +13,7 @@ resource "aws_db_instance" "mlflow" {
     engine_version = "16"
     instance_class = "db.t3.micro"
 
-        allocated_storage     = 20
+    allocated_storage     = 20
 
     max_allocated_storage = 50
     storage_type          = "gp3"

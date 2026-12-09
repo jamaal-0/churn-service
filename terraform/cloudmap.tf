@@ -23,3 +23,6 @@ resource "aws_service_discovery_service" "mlflow" {
 #   }
   
 }
+
+#what is the purpose of the failure threshold and can it be removed?
+#explain the s3 and rds and cloudmap files code as well as their purpose.
