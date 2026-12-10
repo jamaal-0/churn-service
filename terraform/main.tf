@@ -1,24 +1,24 @@
 terraform {
-    required_version = ">= 1.5.0"
+  required_version = ">= 1.5.0"
 
-    required_providers {
-        aws = {
-            source = "hashicorp/aws"
-            version = "~> 6.0"
-        }
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
+  }
 }
 
 provider "aws" {
-    region = var.aws_region
+  region = var.aws_region
 }
 
 locals {
-    project = "churn-service"
+  project = "churn-service"
 
-    common_tags = {
-        Project = locals.project
-        Environment = var.environment
-        ManagedBy = "Terraform"
-    }
+  common_tags = {
+    Project     = local.project
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
 }

@@ -1,6 +1,6 @@
 #api repo
 resource "aws_ecr_repository" "api" {
-  name = "churn-api"
+  name = "churn-service-api"
 
   image_scanning_configuration {
     scan_on_push = true
@@ -13,7 +13,7 @@ resource "aws_ecr_repository" "api" {
 
 #mlflow repo
 resource "aws_ecr_repository" "mlflow" {
-  name = "churn-mlflow"
+  name = "churn-service-mlflow"
 
   image_scanning_configuration {
     scan_on_push = true

@@ -1,54 +1,54 @@
 #task execution role 
-resource "aws_iam_role" "execution_role" {
-    name = "churn_ecs_execution_role"
+resource "aws_iam_role" "ecs_execution" {
+  name = "churn_ecs_execution_role"
 
-    assume_role_policy = jsondecode({
-        version = "2012-10-17"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
 
-        Statement = [{
-            Effect = "Allow"
+    Statement = [{
+      Effect = "Allow"
 
-            Principal = {
-                Service = "ecs-tasks.amazonaws.com"
-            }
+      Principal = {
+        Service = "ecs-tasks.amazonaws.com"
+      }
 
-            Action = "sts:AssumeRole"
-        }]
-    })
-  
+      Action = "sts:AssumeRole"
+    }]
+  })
+
 }
 
 #task execution role attach policy 
 
 resource "aws_iam_role_policy_attachment" "execution_policy" {
-    role = aws_iam_role.execution_role.name
+  role = aws_iam_role.ecs_execution.name
 
-    policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
-  
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+
 }
 
 #attach rds pocily to execution role
 
 resource "aws_iam_role_policy" "execution_secrets" {
-    name = "churn-secrets-access"
-    role = aws_iam_role.ecs_execution.id
+  name = "churn-secrets-access"
+  role = aws_iam_role.ecs_execution.id
 
-    policy = jsonencode({
-        Version = "2012-10-17"
+  policy = jsonencode({
+    Version = "2012-10-17"
 
-        Statement = [{
-        Effect = "Allow"
+    Statement = [{
+      Effect = "Allow"
 
-        Action = [
-            "secretsmanager:GetSecretValue"
-        ]
+      Action = [
+        "secretsmanager:GetSecretValue"
+      ]
 
-        Resource = [
-            aws_db_instance.mlflow.master_user_secret[0].secret_arn
-        ]
-        }]
-    })
-  
+      Resource = [
+        aws_db_instance.mlflow.master_user_secret[0].secret_arn
+      ]
+    }]
+  })
+
 }
 
 #mlflow task role 
@@ -88,7 +88,7 @@ resource "aws_iam_role_policy" "mlflow_s3" {
       ]
 
       Resource = "${aws_s3_bucket.artifacts.arn}/*"
-    }, {
+      }, {
       Effect = "Allow"
 
       Action = [
