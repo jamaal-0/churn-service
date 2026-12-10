@@ -1,21 +1,25 @@
 import os
 import argparse
 import subprocess
-
+from urllib.parse import quote_plus
 
 def get_backend_store_uri():
     """
-    Retrieve the MLflow backend database URI.
+    Construct the MLflow backend database URI.
     """
 
-    backend_store_uri = os.getenv("MLFLOW_BACKEND_STORE_URI")
+    db_host = os.getenv("DB_HOST")
+    db_name = os.getenv("DB_NAME")
+    db_user = os.getenv("DB_USER")
+    db_password = os.getenv("DB_PASSWORD")
 
-    if not backend_store_uri:
-        raise ValueError(
-            "Missing environment variable: MLFLOW_BACKEND_STORE_URI"
-        )
+    if not all([db_host, db_name, db_user, db_password]):
+        raise ValueError("Missing database environment variables")
 
-    return backend_store_uri
+    return (
+        f"postgresql://{quote_plus(db_user)}:"
+        f"{quote_plus(db_password)}@{db_host}:5432/{db_name}"
+    )
 
 
 def prepare_database():
