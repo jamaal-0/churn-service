@@ -1,3 +1,5 @@
+
+
 #ecs cluster
 resource "aws_ecs_cluster" "main" {
   name = "churn-cluster"
@@ -106,7 +108,7 @@ resource "aws_ecs_task_definition" "mlflow" {
       },
       {
         name  = "MLFLOW_ALLOWED_HOSTS"
-        value = "mlflow.churn.internal"
+        value = "mlflow.churn.internal, ${aws_lb.main.dns_name}, 10.0.11.*, 10.0.12.*"
       }
     ]
 
@@ -137,8 +139,9 @@ resource "aws_ecs_service" "mlflow" {
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.mlflow.arn
 
-  desired_count = 1
-  launch_type   = "FARGATE"
+  desired_count                     = 1
+  launch_type                       = "FARGATE"
+  health_check_grace_period_seconds = 120
 
   network_configuration {
     subnets          = aws_subnet.private[*].id
@@ -146,12 +149,19 @@ resource "aws_ecs_service" "mlflow" {
     assign_public_ip = false
   }
 
+  load_balancer {
+    target_group_arn = aws_lb_target_group.mlflow.arn
+    container_name   = "mlflow"
+    container_port   = 5000
+  }
+
   service_registries {
     registry_arn = aws_service_discovery_service.mlflow.arn
   }
 
   depends_on = [
-    aws_db_instance.mlflow
+    aws_db_instance.mlflow,
+    aws_lb_listener.mlflow_http
   ]
 }
 
@@ -161,8 +171,9 @@ resource "aws_ecs_service" "api" {
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.api.arn
 
-  desired_count = 0
-  launch_type   = "FARGATE"
+  desired_count                     = 0
+  launch_type                       = "FARGATE"
+  health_check_grace_period_seconds = 120
 
   network_configuration {
     subnets          = aws_subnet.private[*].id
@@ -177,7 +188,7 @@ resource "aws_ecs_service" "api" {
   }
 
   depends_on = [
-    aws_lb_listener.http,
+    aws_lb_listener.api_http,
     aws_ecs_service.mlflow
   ]
 }

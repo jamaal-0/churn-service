@@ -18,10 +18,13 @@ def main():
         },
     )
 
-    _ = register_model(
+    model_version = register_model(
         run_id=best_run_id,
         model_name="churn-model_test",
     )
 
+    return model_version
+
 if __name__ == "__main__":
-    main()
+    model_version = main()
+    print(model_version)

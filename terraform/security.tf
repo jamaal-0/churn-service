@@ -35,6 +35,16 @@ resource "aws_vpc_security_group_ingress_rule" "alb_http" {
   cidr_ipv4   = "0.0.0.0/0"
 }
 
+#allow traffic http traffic from the internet to port 5000 that will be forwarded to mlflow using the listener 
+resource "aws_vpc_security_group_ingress_rule" "alb_mlflow" {
+  security_group_id = aws_security_group.alb.id
+
+  from_port   = 5000
+  to_port     = 5000
+  ip_protocol = "tcp"
+  cidr_ipv4   = "0.0.0.0/0"
+}
+
 # Allow traffic from ALB to API
 resource "aws_vpc_security_group_egress_rule" "alb_to_api" {
   security_group_id            = aws_security_group.alb.id
@@ -44,6 +54,17 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_api" {
   to_port     = 8000
   ip_protocol = "tcp"
 }
+
+# Allow traffic from ALB to MLFLOW
+resource "aws_vpc_security_group_egress_rule" "alb_to_mlflow" {
+  security_group_id            = aws_security_group.alb.id
+  referenced_security_group_id = aws_security_group.mlflow.id
+
+  from_port   = 5000
+  to_port     = 5000
+  ip_protocol = "tcp"
+}
+
 
 
 #api security group rules
@@ -84,6 +105,16 @@ resource "aws_vpc_security_group_egress_rule" "api_https" {
 resource "aws_vpc_security_group_ingress_rule" "mlflow_from_api" {
   security_group_id            = aws_security_group.mlflow.id
   referenced_security_group_id = aws_security_group.api.id
+  from_port                    = 5000
+  to_port                      = 5000
+  ip_protocol                  = "tcp"
+
+}
+
+#allow traffic from alb
+resource "aws_vpc_security_group_ingress_rule" "mlflow_from_alb" {
+  security_group_id            = aws_security_group.mlflow.id
+  referenced_security_group_id = aws_security_group.alb.id
   from_port                    = 5000
   to_port                      = 5000
   ip_protocol                  = "tcp"

@@ -1,11 +1,11 @@
 output "api_url" {
   description = "Public API endpoint"
 
-  value = "http://${aws_lb.api.dns_name}"
+  value = "http://${aws_lb.main.dns_name}"
 }
 
 output "alb_dns_name" {
-  value = aws_lb.api.dns_name
+  value = aws_lb.main.dns_name
 }
 
 output "ecr_api_repository" {
