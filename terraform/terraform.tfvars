@@ -1,7 +1,7 @@
 aws_region  = "eu-west-2"
 environment = "production"
 
-api_image_tag    = "latest"
-mlflow_image_tag = "latest"
+api_image_tag    = "v1"
+mlflow_image_tag = "v2"
 
 github_repository = "jamaal-0/churn-service"
