@@ -20,9 +20,10 @@ resource "aws_ecs_task_definition" "api" {
   network_mode = "awsvpc"
 
   cpu    = 512
-  memory = 1024
+  memory = 2048
 
   execution_role_arn = aws_iam_role.ecs_execution.arn
+  task_role_arn = aws_iam_role.api_task.arn
 
 
   container_definitions = jsonencode([{
@@ -73,7 +74,7 @@ resource "aws_ecs_task_definition" "mlflow" {
   network_mode = "awsvpc"
 
   cpu    = 512
-  memory = 1024
+  memory = 2048
 
   execution_role_arn = aws_iam_role.ecs_execution.arn
   task_role_arn      = aws_iam_role.mlflow_task.arn
@@ -108,7 +109,7 @@ resource "aws_ecs_task_definition" "mlflow" {
       },
       {
         name  = "MLFLOW_ALLOWED_HOSTS"
-        value = "mlflow.churn.internal, ${aws_lb.main.dns_name}, 10.0.11.*, 10.0.12.*, 127.0.0.1"
+        value = "mlflow.churn.internal,${aws_lb.main.dns_name}:5000,10.0.11.*,10.0.12.*,127.0.0.1"
       }
     ]
 
@@ -171,8 +172,9 @@ resource "aws_ecs_service" "api" {
   name            = "churn-api-service"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.api.arn
+  enable_execute_command = true
 
-  desired_count                     = 0
+  desired_count                     = 1
   launch_type                       = "FARGATE"
   health_check_grace_period_seconds = 120
 

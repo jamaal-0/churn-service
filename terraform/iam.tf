@@ -70,6 +70,25 @@ resource "aws_iam_role" "mlflow_task" {
   })
 }
 
+#mlflow task role 
+resource "aws_iam_role" "api_task" {
+  name = "churn-api-task-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [{
+      Effect = "Allow"
+
+      Principal = {
+        Service = "ecs-tasks.amazonaws.com"
+      }
+
+      Action = "sts:AssumeRole"
+    }]
+  })
+}
+
 #attach s3 policy to mlflow task role
 resource "aws_iam_role_policy" "mlflow_s3" {
   name = "mlflow-s3-access"
@@ -98,4 +117,27 @@ resource "aws_iam_role_policy" "mlflow_s3" {
       Resource = aws_s3_bucket.artifacts.arn
     }]
   })
+}
+
+data "aws_iam_policy_document" "ecs_exec" {
+  statement {
+    effect = "Allow"
+
+    actions = [
+      "ssmmessages:CreateControlChannel",
+      "ssmmessages:CreateDataChannel",
+      "ssmmessages:OpenControlChannel",
+      "ssmmessages:OpenDataChannel"
+    ]
+
+    resources = ["*"]
+  }
+}
+
+resource "aws_iam_role_policy" "api_ecs_exec" {
+  name = "churn-api-ecs-exec-policy"
+
+  role = aws_iam_role.api_task.id
+
+  policy = data.aws_iam_policy_document.ecs_exec.json
 }

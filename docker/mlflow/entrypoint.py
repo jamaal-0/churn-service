@@ -17,7 +17,7 @@ def get_backend_store_uri():
         raise ValueError("Missing database environment variables")
 
     return (
-        f"postgresql://{quote_plus(db_user)}:"
+        f"postgresql+psycopg2://{quote_plus(db_user)}:"
         f"{quote_plus(db_password)}@{db_host}:5432/{db_name}"
     )
 

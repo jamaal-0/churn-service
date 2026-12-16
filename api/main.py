@@ -90,7 +90,7 @@ app = FastAPI(lifespan=lifespan)
 
 
 #endpoint to carry out a health check on the server 
-@app.post("/")
+@app.post("/health")
 def health_check():
     return {
         "health": "ok"
