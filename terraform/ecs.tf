@@ -108,7 +108,7 @@ resource "aws_ecs_task_definition" "mlflow" {
       },
       {
         name  = "MLFLOW_ALLOWED_HOSTS"
-        value = "mlflow.churn.internal, ${aws_lb.main.dns_name}, 10.0.11.*, 10.0.12.*"
+        value = "mlflow.churn.internal, ${aws_lb.main.dns_name}, 10.0.11.*, 10.0.12.*, 127.0.0.1"
       }
     ]
 
@@ -142,6 +142,7 @@ resource "aws_ecs_service" "mlflow" {
   desired_count                     = 1
   launch_type                       = "FARGATE"
   health_check_grace_period_seconds = 120
+  enable_execute_command = true
 
   network_configuration {
     subnets          = aws_subnet.private[*].id

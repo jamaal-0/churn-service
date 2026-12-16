@@ -68,6 +68,8 @@ def start_server():
     command = [
         "mlflow",
         "server",
+        "--workers",
+        "1",
         "--backend-store-uri",
         backend_store_uri,
         "--artifacts-destination",
