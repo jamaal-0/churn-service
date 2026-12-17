@@ -1,0 +1,3467 @@
+{
+  "version": 4,
+  "terraform_version": "1.16.4",
+  "serial": 152,
+  "lineage": "7c6239bd-24c3-7473-2744-31c441eba054",
+  "outputs": {
+    "alb_dns_name": {
+      "value": "churn-main-alb-498906071.eu-west-2.elb.amazonaws.com",
+      "type": "string"
+    },
+    "api_url": {
+      "value": "http://churn-main-alb-498906071.eu-west-2.elb.amazonaws.com",
+      "type": "string"
+    },
+    "ecr_api_repository": {
+      "value": "771675725252.dkr.ecr.eu-west-2.amazonaws.com/churn-service-api",
+      "type": "string"
+    },
+    "ecr_mlflow_repository": {
+      "value": "771675725252.dkr.ecr.eu-west-2.amazonaws.com/churn-service-mlflow",
+      "type": "string"
+    },
+    "ecs_cluster": {
+      "value": "churn-cluster",
+      "type": "string"
+    },
+    "rds_endpoint": {
+      "value": "churn-mlflow-db.cr6cqu602ub8.eu-west-2.rds.amazonaws.com",
+      "type": "string"
+    },
+    "s3_artifact_bucket": {
+      "value": "churn-service-mlflow-artifacts-771675725252",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "aws_availability_zones",
+      "name": "available",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "all_availability_zones": null,
+            "exclude_names": null,
+            "exclude_zone_ids": null,
+            "filter": null,
+            "group_names": [
+              "eu-west-2-zg-1"
+            ],
+            "id": "eu-west-2",
+            "names": [
+              "eu-west-2a",
+              "eu-west-2b",
+              "eu-west-2c",
+              "eu-west-2d"
+            ],
+            "region": "eu-west-2",
+            "state": "available",
+            "timeouts": null,
+            "zone_ids": [
+              "euw2-az2",
+              "euw2-az3",
+              "euw2-az1",
+              "euw2-az4"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "account_id": "771675725252",
+            "arn": "arn:aws:iam::771675725252:root",
+            "id": "771675725252",
+            "user_id": "771675725252"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "ecs_exec",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "3621793318",
+            "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"ssmmessages:OpenDataChannel\",\n        \"ssmmessages:OpenControlChannel\",\n        \"ssmmessages:CreateDataChannel\",\n        \"ssmmessages:CreateControlChannel\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}",
+            "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"ssmmessages:OpenDataChannel\",\"ssmmessages:OpenControlChannel\",\"ssmmessages:CreateDataChannel\",\"ssmmessages:CreateControlChannel\"],\"Resource\":\"*\"}]}",
+            "override_json": null,
+            "override_policy_documents": null,
+            "policy_id": null,
+            "source_json": null,
+            "source_policy_documents": null,
+            "statement": [
+              {
+                "actions": [
+                  "ssmmessages:CreateControlChannel",
+                  "ssmmessages:CreateDataChannel",
+                  "ssmmessages:OpenControlChannel",
+                  "ssmmessages:OpenDataChannel"
+                ],
+                "condition": [],
+                "effect": "Allow",
+                "not_actions": [],
+                "not_principals": [],
+                "not_resources": [],
+                "principals": [],
+                "resources": [
+                  "*"
+                ],
+                "sid": ""
+              }
+            ],
+            "version": "2012-10-17"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_secretsmanager_secret",
+      "name": "rds_credentials",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:secretsmanager:eu-west-2:771675725252:secret:rds!db-51835111-e289-4380-9d78-f6a19d74bf66-1ewqj2",
+            "created_date": "2026-12-10T19:24:57Z",
+            "description": "The secret associated with the primary RDS DB instance: arn:aws:rds:eu-west-2:771675725252:db:churn-mlflow-db",
+            "id": "arn:aws:secretsmanager:eu-west-2:771675725252:secret:rds!db-51835111-e289-4380-9d78-f6a19d74bf66-1ewqj2",
+            "kms_key_id": "",
+            "last_changed_date": "2026-12-17T03:11:17Z",
+            "name": "rds!db-51835111-e289-4380-9d78-f6a19d74bf66",
+            "policy": "",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "mlflow_db",
+              "Project": "churn-service"
+            },
+            "type": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:logs:eu-west-2:771675725252:log-group:/ecs/churn-api",
+            "deletion_protection_enabled": false,
+            "id": "/ecs/churn-api",
+            "kms_key_id": "",
+            "log_group_class": "STANDARD",
+            "name": "/ecs/churn-api",
+            "name_prefix": "",
+            "region": "eu-west-2",
+            "retention_in_days": 30,
+            "skip_destroy": false,
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "/ecs/churn-api",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:logs:eu-west-2:771675725252:log-group:/ecs/churn-mlflow",
+            "deletion_protection_enabled": false,
+            "id": "/ecs/churn-mlflow",
+            "kms_key_id": "",
+            "log_group_class": "STANDARD",
+            "name": "/ecs/churn-mlflow",
+            "name_prefix": "",
+            "region": "eu-west-2",
+            "retention_in_days": 30,
+            "skip_destroy": false,
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "/ecs/churn-mlflow",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "address": "churn-mlflow-db.cr6cqu602ub8.eu-west-2.rds.amazonaws.com",
+            "allocated_storage": 20,
+            "allow_major_version_upgrade": null,
+            "apply_immediately": false,
+            "arn": "arn:aws:rds:eu-west-2:771675725252:db:churn-mlflow-db",
+            "auto_minor_version_upgrade": true,
+            "availability_zone": "eu-west-2a",
+            "backup_retention_period": 0,
+            "backup_target": "region",
+            "backup_window": "23:49-00:19",
+            "blue_green_update": [],
+            "ca_cert_identifier": "rds-ca-rsa2048-g1",
+            "character_set_name": "",
+            "copy_tags_to_snapshot": false,
+            "custom_iam_instance_profile": "",
+            "customer_owned_ip_enabled": false,
+            "database_insights_mode": "standard",
+            "db_name": "mlflow_db",
+            "db_subnet_group_name": "terraform-54eb1023891da8818f09d87061",
+            "dedicated_log_volume": false,
+            "delete_automated_backups": true,
+            "deletion_protection": false,
+            "domain": "",
+            "domain_auth_secret_arn": "",
+            "domain_dns_ips": [],
+            "domain_fqdn": "",
+            "domain_iam_role_name": "",
+            "domain_ou": "",
+            "enabled_cloudwatch_logs_exports": [],
+            "endpoint": "churn-mlflow-db.cr6cqu602ub8.eu-west-2.rds.amazonaws.com:5432",
+            "engine": "postgres",
+            "engine_lifecycle_support": "open-source-rds-extended-support",
+            "engine_version": "16",
+            "engine_version_actual": "16.13",
+            "final_snapshot_identifier": null,
+            "hosted_zone_id": "Z1TTGA775OQIYO",
+            "iam_database_authentication_enabled": false,
+            "id": "db-NTKVTETILFENRQRNKO5LIUDL3I",
+            "identifier": "churn-mlflow-db",
+            "identifier_prefix": "",
+            "instance_class": "db.t3.micro",
+            "iops": 3000,
+            "kms_key_id": "arn:aws:kms:eu-west-2:771675725252:key/e1ec7a01-e459-4b53-8576-eedf19b4241e",
+            "latest_restorable_time": "",
+            "license_model": "postgresql-license",
+            "listener_endpoint": [],
+            "maintenance_window": "sun:03:33-sun:04:03",
+            "manage_master_user_password": true,
+            "master_user_secret": [
+              {
+                "kms_key_id": "arn:aws:kms:eu-west-2:771675725252:key/f719a771-eb63-45cd-aa4c-a97df7ad0ffe",
+                "secret_arn": "arn:aws:secretsmanager:eu-west-2:771675725252:secret:rds!db-51835111-e289-4380-9d78-f6a19d74bf66-1ewqj2",
+                "secret_status": "active"
+              }
+            ],
+            "master_user_secret_kms_key_id": null,
+            "max_allocated_storage": 50,
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "",
+            "multi_az": false,
+            "multi_tenant": false,
+            "nchar_character_set_name": "",
+            "network_type": "IPV4",
+            "option_group_name": "default:postgres-16",
+            "parameter_group_name": "default.postgres16",
+            "password": null,
+            "password_wo": null,
+            "password_wo_version": null,
+            "performance_insights_enabled": false,
+            "performance_insights_kms_key_id": "",
+            "performance_insights_retention_period": 0,
+            "port": 5432,
+            "publicly_accessible": false,
+            "region": "eu-west-2",
+            "replica_mode": "",
+            "replicas": [],
+            "replicate_source_db": "",
+            "replicate_source_db_cluster": null,
+            "resource_id": "db-NTKVTETILFENRQRNKO5LIUDL3I",
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "skip_final_snapshot": true,
+            "snapshot_identifier": null,
+            "status": "available",
+            "storage_encrypted": true,
+            "storage_throughput": 125,
+            "storage_type": "gp3",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "mlflow_db",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "mlflow_db",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "timezone": "",
+            "upgrade_rollout_order": "second",
+            "upgrade_storage_config": null,
+            "username": "mlflow_db_admin",
+            "vpc_security_group_ids": [
+              "sg-0cfa26ef00af0634f"
+            ],
+            "warning_event_categories": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "password_wo"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "identifier": "churn-mlflow-db",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInVwZGF0ZSI6NDgwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "aws_db_subnet_group.main",
+            "aws_security_group.rds",
+            "aws_subnet.private",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_db_subnet_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:rds:eu-west-2:771675725252:subgrp:terraform-54eb1023891da8818f09d87061",
+            "description": "Managed by Terraform",
+            "id": "terraform-54eb1023891da8818f09d87061",
+            "name": "terraform-54eb1023891da8818f09d87061",
+            "name_prefix": "terraform-",
+            "region": "eu-west-2",
+            "subnet_ids": [
+              "subnet-00f1d0bf8b9ab309e",
+              "subnet-0263276e8f1d1c7bc"
+            ],
+            "supported_network_types": [
+              "IPV4"
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "terraform-54eb1023891da8818f09d87061",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_subnet.private",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecr_repository",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecr:eu-west-2:771675725252:repository/churn-service-api",
+            "encryption_configuration": [
+              {
+                "encryption_type": "AES256",
+                "kms_key": ""
+              }
+            ],
+            "force_delete": null,
+            "id": "churn-service-api",
+            "image_scanning_configuration": [
+              {
+                "scan_on_push": true
+              }
+            ],
+            "image_tag_mutability": "IMMUTABLE",
+            "image_tag_mutability_exclusion_filter": [],
+            "name": "churn-service-api",
+            "region": "eu-west-2",
+            "registry_id": "771675725252",
+            "repository_url": "771675725252.dkr.ecr.eu-west-2.amazonaws.com/churn-service-api",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-service-api",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecr_repository",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecr:eu-west-2:771675725252:repository/churn-service-mlflow",
+            "encryption_configuration": [
+              {
+                "encryption_type": "AES256",
+                "kms_key": ""
+              }
+            ],
+            "force_delete": null,
+            "id": "churn-service-mlflow",
+            "image_scanning_configuration": [
+              {
+                "scan_on_push": true
+              }
+            ],
+            "image_tag_mutability": "IMMUTABLE",
+            "image_tag_mutability_exclusion_filter": [],
+            "name": "churn-service-mlflow",
+            "region": "eu-west-2",
+            "registry_id": "771675725252",
+            "repository_url": "771675725252.dkr.ecr.eu-west-2.amazonaws.com/churn-service-mlflow",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-service-mlflow",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_cluster",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecs:eu-west-2:771675725252:cluster/churn-cluster",
+            "configuration": [],
+            "id": "arn:aws:ecs:eu-west-2:771675725252:cluster/churn-cluster",
+            "name": "churn-cluster",
+            "region": "eu-west-2",
+            "service_connect_defaults": [],
+            "setting": [
+              {
+                "name": "containerInsights",
+                "value": "enabled"
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-cluster",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "alarms": [],
+            "arn": "arn:aws:ecs:eu-west-2:771675725252:service/churn-cluster/churn-api-service",
+            "availability_zone_rebalancing": "ENABLED",
+            "capacity_provider_strategy": [],
+            "cluster": "arn:aws:ecs:eu-west-2:771675725252:cluster/churn-cluster",
+            "deployment_circuit_breaker": [
+              {
+                "enable": false,
+                "rollback": false
+              }
+            ],
+            "deployment_configuration": [
+              {
+                "bake_time_in_minutes": "0",
+                "canary_configuration": [],
+                "lifecycle_hook": [],
+                "linear_configuration": [],
+                "strategy": "ROLLING"
+              }
+            ],
+            "deployment_controller": [
+              {
+                "type": "ECS"
+              }
+            ],
+            "deployment_maximum_percent": 200,
+            "deployment_minimum_healthy_percent": 100,
+            "desired_count": 1,
+            "enable_ecs_managed_tags": false,
+            "enable_execute_command": true,
+            "force_delete": null,
+            "force_new_deployment": null,
+            "health_check_grace_period_seconds": 120,
+            "iam_role": "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "id": "arn:aws:ecs:eu-west-2:771675725252:service/churn-cluster/churn-api-service",
+            "launch_type": "FARGATE",
+            "load_balancer": [
+              {
+                "advanced_configuration": [],
+                "container_name": "api",
+                "container_port": 8000,
+                "elb_name": "",
+                "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-api-tg/159f197063222f04"
+              }
+            ],
+            "name": "churn-api-service",
+            "network_configuration": [
+              {
+                "assign_public_ip": false,
+                "security_groups": [
+                  "sg-03fd9d8ed6a539fec"
+                ],
+                "subnets": [
+                  "subnet-00f1d0bf8b9ab309e",
+                  "subnet-0263276e8f1d1c7bc"
+                ]
+              }
+            ],
+            "ordered_placement_strategy": [],
+            "placement_constraints": [],
+            "platform_version": "LATEST",
+            "propagate_tags": "NONE",
+            "region": "eu-west-2",
+            "scheduling_strategy": "REPLICA",
+            "service_connect_configuration": [],
+            "service_registries": [],
+            "sigint_rollback": null,
+            "tags": {},
+            "tags_all": {},
+            "task_definition": "arn:aws:ecs:eu-west-2:771675725252:task-definition/churn-api:4",
+            "timeouts": null,
+            "triggers": {},
+            "volume_configuration": [],
+            "vpc_lattice_configurations": [],
+            "wait_for_steady_state": false
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "cluster": "arn:aws:ecs:eu-west-2:771675725252:cluster/churn-cluster",
+            "name": "churn-api-service",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_cloudwatch_log_group.api",
+            "aws_cloudwatch_log_group.mlflow",
+            "aws_db_instance.mlflow",
+            "aws_db_subnet_group.main",
+            "aws_ecr_repository.api",
+            "aws_ecr_repository.mlflow",
+            "aws_ecs_cluster.main",
+            "aws_ecs_service.mlflow",
+            "aws_ecs_task_definition.api",
+            "aws_ecs_task_definition.mlflow",
+            "aws_iam_role.api_task",
+            "aws_iam_role.ecs_execution",
+            "aws_iam_role.mlflow_task",
+            "aws_lb.main",
+            "aws_lb_listener.api_http",
+            "aws_lb_listener.mlflow_http",
+            "aws_lb_target_group.api",
+            "aws_lb_target_group.mlflow",
+            "aws_s3_bucket.artifacts",
+            "aws_security_group.alb",
+            "aws_security_group.api",
+            "aws_security_group.mlflow",
+            "aws_security_group.rds",
+            "aws_service_discovery_private_dns_namespace.main",
+            "aws_service_discovery_service.mlflow",
+            "aws_subnet.private",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "alarms": [],
+            "arn": "arn:aws:ecs:eu-west-2:771675725252:service/churn-cluster/churn-mlflow-service",
+            "availability_zone_rebalancing": "ENABLED",
+            "capacity_provider_strategy": [],
+            "cluster": "arn:aws:ecs:eu-west-2:771675725252:cluster/churn-cluster",
+            "deployment_circuit_breaker": [
+              {
+                "enable": false,
+                "rollback": false
+              }
+            ],
+            "deployment_configuration": [
+              {
+                "bake_time_in_minutes": "0",
+                "canary_configuration": [],
+                "lifecycle_hook": [],
+                "linear_configuration": [],
+                "strategy": "ROLLING"
+              }
+            ],
+            "deployment_controller": [
+              {
+                "type": "ECS"
+              }
+            ],
+            "deployment_maximum_percent": 200,
+            "deployment_minimum_healthy_percent": 100,
+            "desired_count": 1,
+            "enable_ecs_managed_tags": false,
+            "enable_execute_command": true,
+            "force_delete": null,
+            "force_new_deployment": null,
+            "health_check_grace_period_seconds": 120,
+            "iam_role": "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "id": "arn:aws:ecs:eu-west-2:771675725252:service/churn-cluster/churn-mlflow-service",
+            "launch_type": "FARGATE",
+            "load_balancer": [
+              {
+                "advanced_configuration": [],
+                "container_name": "mlflow",
+                "container_port": 5000,
+                "elb_name": "",
+                "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-mlflow-tg/003ea1540c40dbaa"
+              }
+            ],
+            "name": "churn-mlflow-service",
+            "network_configuration": [
+              {
+                "assign_public_ip": false,
+                "security_groups": [
+                  "sg-06bfd728984176e9e"
+                ],
+                "subnets": [
+                  "subnet-00f1d0bf8b9ab309e",
+                  "subnet-0263276e8f1d1c7bc"
+                ]
+              }
+            ],
+            "ordered_placement_strategy": [],
+            "placement_constraints": [],
+            "platform_version": "LATEST",
+            "propagate_tags": "NONE",
+            "region": "eu-west-2",
+            "scheduling_strategy": "REPLICA",
+            "service_connect_configuration": [],
+            "service_registries": [
+              {
+                "container_name": "",
+                "container_port": 0,
+                "port": 0,
+                "registry_arn": "arn:aws:servicediscovery:eu-west-2:771675725252:service/srv-cmben2qrqxa5bv3j"
+              }
+            ],
+            "sigint_rollback": null,
+            "tags": {},
+            "tags_all": {},
+            "task_definition": "arn:aws:ecs:eu-west-2:771675725252:task-definition/churn-mlflow:17",
+            "timeouts": null,
+            "triggers": {},
+            "volume_configuration": [],
+            "vpc_lattice_configurations": [],
+            "wait_for_steady_state": false
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "cluster": "arn:aws:ecs:eu-west-2:771675725252:cluster/churn-cluster",
+            "name": "churn-mlflow-service",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_cloudwatch_log_group.mlflow",
+            "aws_db_instance.mlflow",
+            "aws_db_subnet_group.main",
+            "aws_ecr_repository.mlflow",
+            "aws_ecs_cluster.main",
+            "aws_ecs_task_definition.mlflow",
+            "aws_iam_role.ecs_execution",
+            "aws_iam_role.mlflow_task",
+            "aws_lb.main",
+            "aws_lb_listener.mlflow_http",
+            "aws_lb_target_group.mlflow",
+            "aws_s3_bucket.artifacts",
+            "aws_security_group.alb",
+            "aws_security_group.mlflow",
+            "aws_security_group.rds",
+            "aws_service_discovery_private_dns_namespace.main",
+            "aws_service_discovery_service.mlflow",
+            "aws_subnet.private",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ecs:eu-west-2:771675725252:task-definition/churn-api:4",
+            "arn_without_revision": "arn:aws:ecs:eu-west-2:771675725252:task-definition/churn-api",
+            "container_definitions": "[{\"environment\":[{\"name\":\"MLFLOW_MODEL_NAME\",\"value\":\"churn-model_test\"},{\"name\":\"MLFLOW_MODEL_VERSION\",\"value\":\"1\"},{\"name\":\"MLFLOW_TRACKING_URI\",\"value\":\"http://mlflow.churn.internal:5000\"}],\"essential\":true,\"image\":\"771675725252.dkr.ecr.eu-west-2.amazonaws.com/churn-service-api:v2\",\"logConfiguration\":{\"logDriver\":\"awslogs\",\"options\":{\"awslogs-group\":\"/ecs/churn-api\",\"awslogs-region\":\"eu-west-2\",\"awslogs-stream-prefix\":\"api\"}},\"mountPoints\":[],\"name\":\"api\",\"portMappings\":[{\"containerPort\":8000,\"hostPort\":8000,\"protocol\":\"tcp\"}],\"systemControls\":[],\"volumesFrom\":[]}]",
+            "cpu": "512",
+            "enable_fault_injection": false,
+            "ephemeral_storage": [],
+            "execution_role_arn": "arn:aws:iam::771675725252:role/churn_ecs_execution_role",
+            "family": "churn-api",
+            "id": "churn-api",
+            "ipc_mode": "",
+            "memory": "2048",
+            "network_mode": "awsvpc",
+            "pid_mode": "",
+            "placement_constraints": [],
+            "proxy_configuration": [],
+            "region": "eu-west-2",
+            "requires_compatibilities": [
+              "FARGATE"
+            ],
+            "revision": 4,
+            "runtime_platform": [],
+            "skip_destroy": false,
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "task_role_arn": "arn:aws:iam::771675725252:role/churn-api-task-role",
+            "track_latest": false,
+            "volume": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "family": "churn-api",
+            "region": "eu-west-2",
+            "revision": 4
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.api",
+            "aws_ecr_repository.api",
+            "aws_iam_role.api_task",
+            "aws_iam_role.ecs_execution"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ecs:eu-west-2:771675725252:task-definition/churn-mlflow:17",
+            "arn_without_revision": "arn:aws:ecs:eu-west-2:771675725252:task-definition/churn-mlflow",
+            "container_definitions": "[{\"environment\":[{\"name\":\"DB_HOST\",\"value\":\"churn-mlflow-db.cr6cqu602ub8.eu-west-2.rds.amazonaws.com\"},{\"name\":\"DB_NAME\",\"value\":\"mlflow_db\"},{\"name\":\"DB_USER\",\"value\":\"mlflow_db_admin\"},{\"name\":\"MLFLOW_ALLOWED_HOSTS\",\"value\":\"mlflow.churn.internal:5000,churn-main-alb-498906071.eu-west-2.elb.amazonaws.com:5000,10.0.11.*,10.0.12.*,127.0.0.1\"},{\"name\":\"MLFLOW_ARTIFACTS_DESTINATION\",\"value\":\"s3://churn-service-mlflow-artifacts-771675725252\"}],\"essential\":true,\"image\":\"771675725252.dkr.ecr.eu-west-2.amazonaws.com/churn-service-mlflow:v7\",\"logConfiguration\":{\"logDriver\":\"awslogs\",\"options\":{\"awslogs-group\":\"/ecs/churn-mlflow\",\"awslogs-region\":\"eu-west-2\",\"awslogs-stream-prefix\":\"mlflow\"}},\"mountPoints\":[],\"name\":\"mlflow\",\"portMappings\":[{\"containerPort\":5000,\"hostPort\":5000,\"protocol\":\"tcp\"}],\"secrets\":[{\"name\":\"DB_PASSWORD\",\"valueFrom\":\"arn:aws:secretsmanager:eu-west-2:771675725252:secret:rds!db-51835111-e289-4380-9d78-f6a19d74bf66-1ewqj2:password::\"}],\"systemControls\":[],\"volumesFrom\":[]}]",
+            "cpu": "512",
+            "enable_fault_injection": false,
+            "ephemeral_storage": [],
+            "execution_role_arn": "arn:aws:iam::771675725252:role/churn_ecs_execution_role",
+            "family": "churn-mlflow",
+            "id": "churn-mlflow",
+            "ipc_mode": "",
+            "memory": "2048",
+            "network_mode": "awsvpc",
+            "pid_mode": "",
+            "placement_constraints": [],
+            "proxy_configuration": [],
+            "region": "eu-west-2",
+            "requires_compatibilities": [
+              "FARGATE"
+            ],
+            "revision": 17,
+            "runtime_platform": [],
+            "skip_destroy": false,
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "task_role_arn": "arn:aws:iam::771675725252:role/churn-mlflow-task-role",
+            "track_latest": false,
+            "volume": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "family": "churn-mlflow",
+            "region": "eu-west-2",
+            "revision": 17
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.mlflow",
+            "aws_db_instance.mlflow",
+            "aws_db_subnet_group.main",
+            "aws_ecr_repository.mlflow",
+            "aws_iam_role.ecs_execution",
+            "aws_iam_role.mlflow_task",
+            "aws_lb.main",
+            "aws_s3_bucket.artifacts",
+            "aws_security_group.alb",
+            "aws_security_group.rds",
+            "aws_subnet.private",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address": null,
+            "allocation_id": "eipalloc-0b14c515d12ce3bb3",
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:elastic-ip/eipalloc-0b14c515d12ce3bb3",
+            "associate_with_private_ip": null,
+            "association_id": "eipassoc-095452c1cc25e7e21",
+            "carrier_ip": "",
+            "customer_owned_ip": "",
+            "customer_owned_ipv4_pool": "",
+            "domain": "vpc",
+            "id": "eipalloc-0b14c515d12ce3bb3",
+            "instance": "",
+            "ipam_pool_id": "",
+            "network_border_group": "eu-west-2",
+            "network_interface": "eni-020603a8bbb726de7",
+            "private_dns": "ip-10-0-1-22.eu-west-2.compute.internal",
+            "private_ip": "10.0.1.22",
+            "ptr_record": "",
+            "public_dns": "ec2-13-135-228-75.eu-west-2.compute.amazonaws.com",
+            "public_ip": "13.135.228.75",
+            "public_ipv4_pool": "amazon",
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "eipalloc-0b14c515d12ce3bb3",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxODAwMDAwMDAwMDAsInJlYWQiOjkwMDAwMDAwMDAwMCwidXBkYXRlIjozMDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "api_task",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::771675725252:role/churn-api-task-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-16T20:01:10Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "churn-api-task-role",
+            "inline_policy": [
+              {
+                "name": "churn-api-ecs-exec-policy",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"ssmmessages:OpenDataChannel\",\"ssmmessages:OpenControlChannel\",\"ssmmessages:CreateDataChannel\",\"ssmmessages:CreateControlChannel\"],\"Effect\":\"Allow\",\"Resource\":\"*\"}]}"
+              }
+            ],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "churn-api-task-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {},
+            "unique_id": "AROA3HK3VDXCLXMFMCAJJ"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-api-task-role"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "ecs_execution",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::771675725252:role/churn_ecs_execution_role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-10T18:49:27Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "churn_ecs_execution_role",
+            "inline_policy": [
+              {
+                "name": "churn-secrets-access",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:GetSecretValue\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:secretsmanager:eu-west-2:771675725252:secret:rds!db-51835111-e289-4380-9d78-f6a19d74bf66-1ewqj2\"]}]}"
+              }
+            ],
+            "managed_policy_arns": [
+              "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+            ],
+            "max_session_duration": 3600,
+            "name": "churn_ecs_execution_role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {},
+            "unique_id": "AROA3HK3VDXCLHIN4GU7I"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn_ecs_execution_role"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "mlflow_task",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::771675725252:role/churn-mlflow-task-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-10T18:49:27Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "churn-mlflow-task-role",
+            "inline_policy": [
+              {
+                "name": "mlflow-s3-access",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::churn-service-mlflow-artifacts-771675725252/*\"},{\"Action\":[\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::churn-service-mlflow-artifacts-771675725252\"}]}"
+              }
+            ],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "churn-mlflow-task-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {},
+            "unique_id": "AROA3HK3VDXCEHN4P4BER"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-mlflow-task-role"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "api_ecs_exec",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "churn-api-task-role:churn-api-ecs-exec-policy",
+            "name": "churn-api-ecs-exec-policy",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"ssmmessages:OpenDataChannel\",\"ssmmessages:OpenControlChannel\",\"ssmmessages:CreateDataChannel\",\"ssmmessages:CreateControlChannel\"],\"Effect\":\"Allow\",\"Resource\":\"*\"}]}",
+            "role": "churn-api-task-role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-api-ecs-exec-policy",
+            "role": "churn-api-task-role"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.api_task",
+            "data.aws_iam_policy_document.ecs_exec"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "execution_secrets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "churn_ecs_execution_role:churn-secrets-access",
+            "name": "churn-secrets-access",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:GetSecretValue\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:secretsmanager:eu-west-2:771675725252:secret:rds!db-51835111-e289-4380-9d78-f6a19d74bf66-1ewqj2\"]}]}",
+            "role": "churn_ecs_execution_role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "churn-secrets-access",
+            "role": "churn_ecs_execution_role"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_db_instance.mlflow",
+            "aws_db_subnet_group.main",
+            "aws_iam_role.ecs_execution",
+            "aws_security_group.rds",
+            "aws_subnet.private",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "mlflow_s3",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "churn-mlflow-task-role:mlflow-s3-access",
+            "name": "mlflow-s3-access",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::churn-service-mlflow-artifacts-771675725252/*\"},{\"Action\":[\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::churn-service-mlflow-artifacts-771675725252\"}]}",
+            "role": "churn-mlflow-task-role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "name": "mlflow-s3-access",
+            "role": "churn-mlflow-task-role"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.mlflow_task",
+            "aws_s3_bucket.artifacts",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "execution_policy",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "churn_ecs_execution_role/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "role": "churn_ecs_execution_role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "role": "churn_ecs_execution_role"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ecs_execution"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:internet-gateway/igw-02f4cba7627f34c1e",
+            "id": "igw-02f4cba7627f34c1e",
+            "owner_id": "771675725252",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-igw",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-igw",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "igw-02f4cba7627f34c1e",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365",
+            "arn_suffix": "app/churn-main-alb/1ee8b391e487c365",
+            "client_keep_alive": 3600,
+            "connection_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "customer_owned_ipv4_pool": "",
+            "desync_mitigation_mode": "defensive",
+            "dns_name": "churn-main-alb-498906071.eu-west-2.elb.amazonaws.com",
+            "dns_record_client_routing_policy": null,
+            "drop_invalid_header_fields": false,
+            "enable_cross_zone_load_balancing": true,
+            "enable_deletion_protection": false,
+            "enable_http2": true,
+            "enable_prefix_for_ipv6_source_nat": "off",
+            "enable_tls_version_and_cipher_suite_headers": false,
+            "enable_waf_fail_open": false,
+            "enable_xff_client_port": false,
+            "enable_zonal_shift": false,
+            "enforce_security_group_inbound_rules_on_private_link_traffic": "",
+            "health_check_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365",
+            "idle_timeout": 60,
+            "internal": false,
+            "ip_address_type": "ipv4",
+            "ipam_pools": [],
+            "load_balancer_type": "application",
+            "minimum_load_balancer_capacity": [],
+            "name": "churn-main-alb",
+            "name_prefix": "",
+            "preserve_host_header": false,
+            "region": "eu-west-2",
+            "secondary_ips_auto_assigned_per_subnet": null,
+            "security_groups": [
+              "sg-05078119336e41a66"
+            ],
+            "subnet_mapping": [
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-068a526063214463b"
+              },
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-0c369f2a24181fc62"
+              }
+            ],
+            "subnets": [
+              "subnet-068a526063214463b",
+              "subnet-0c369f2a24181fc62"
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818",
+            "xff_header_processing_mode": "append",
+            "zone_id": "ZHURV8PSTC4K8"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6NjAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "api_http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:listener/app/churn-main-alb/1ee8b391e487c365/dc986470a671f44b",
+            "certificate_arn": null,
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "jwt_validation": [],
+                "order": 1,
+                "redirect": [],
+                "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-api-tg/159f197063222f04",
+                "type": "forward"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:listener/app/churn-main-alb/1ee8b391e487c365/dc986470a671f44b",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365",
+            "mutual_authentication": [],
+            "port": 80,
+            "protocol": "HTTP",
+            "region": "eu-west-2",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+            "routing_http_request_x_amzn_tls_version_header_name": null,
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "",
+            "tags": {},
+            "tags_all": {},
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:listener/app/churn-main-alb/1ee8b391e487c365/dc986470a671f44b"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_lb_target_group.api",
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "mlflow_http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:listener/app/churn-main-alb/1ee8b391e487c365/e618be54cec401bb",
+            "certificate_arn": null,
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "jwt_validation": [],
+                "order": 1,
+                "redirect": [],
+                "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-mlflow-tg/003ea1540c40dbaa",
+                "type": "forward"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:listener/app/churn-main-alb/1ee8b391e487c365/e618be54cec401bb",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365",
+            "mutual_authentication": [],
+            "port": 5000,
+            "protocol": "HTTP",
+            "region": "eu-west-2",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+            "routing_http_request_x_amzn_tls_version_header_name": null,
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "",
+            "tags": {},
+            "tags_all": {},
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:listener/app/churn-main-alb/1ee8b391e487c365/e618be54cec401bb"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "aws_lb.main",
+            "aws_lb_target_group.mlflow",
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-api-tg/159f197063222f04",
+            "arn_suffix": "targetgroup/churn-api-tg/159f197063222f04",
+            "connection_termination": null,
+            "deregistration_delay": "300",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 30,
+                "matcher": "200",
+                "path": "/health",
+                "port": "traffic-port",
+                "protocol": "HTTP",
+                "timeout": 5,
+                "unhealthy_threshold": 3
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-api-tg/159f197063222f04",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [
+              "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365"
+            ],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "churn-api-tg",
+            "name_prefix": "",
+            "port": 8000,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "region": "eu-west-2",
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Project": "churn-service"
+            },
+            "target_control_port": 0,
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "ip",
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-api-tg/159f197063222f04"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-mlflow-tg/003ea1540c40dbaa",
+            "arn_suffix": "targetgroup/churn-mlflow-tg/003ea1540c40dbaa",
+            "connection_termination": null,
+            "deregistration_delay": "300",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 60,
+                "matcher": "200",
+                "path": "/health",
+                "port": "traffic-port",
+                "protocol": "HTTP",
+                "timeout": 30,
+                "unhealthy_threshold": 3
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-mlflow-tg/003ea1540c40dbaa",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [
+              "arn:aws:elasticloadbalancing:eu-west-2:771675725252:loadbalancer/app/churn-main-alb/1ee8b391e487c365"
+            ],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "churn-mlflow-tg",
+            "name_prefix": "",
+            "port": 5000,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "region": "eu-west-2",
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {},
+            "tags_all": {},
+            "target_control_port": 0,
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "ip",
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:771675725252:targetgroup/churn-mlflow-tg/003ea1540c40dbaa"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allocation_id": "eipalloc-0b14c515d12ce3bb3",
+            "association_id": "eipassoc-095452c1cc25e7e21",
+            "auto_provision_zones": null,
+            "auto_scaling_ips": null,
+            "availability_mode": "zonal",
+            "availability_zone_address": [],
+            "connectivity_type": "public",
+            "id": "nat-0fd1eb5feb8ecb5d1",
+            "network_interface_id": "eni-020603a8bbb726de7",
+            "private_ip": "10.0.1.22",
+            "public_ip": "13.135.228.75",
+            "region": "eu-west-2",
+            "regional_nat_gateway_address": [],
+            "regional_nat_gateway_auto_mode": null,
+            "route_table_id": null,
+            "secondary_allocation_ids": [],
+            "secondary_private_ip_address_count": 0,
+            "secondary_private_ip_addresses": [],
+            "subnet_id": "subnet-0c369f2a24181fc62",
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "nat-0fd1eb5feb8ecb5d1",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTgwMDAwMDAwMDAwMCwidXBkYXRlIjo2MDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.main",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:route-table/rtb-0d56b75270413d601",
+            "id": "rtb-0d56b75270413d601",
+            "owner_id": "771675725252",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "nat-0fd1eb5feb8ecb5d1",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-private-rt",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-private-rt",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "rtb-0d56b75270413d601",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.main",
+            "aws_nat_gateway.main",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:route-table/rtb-048d7cbd223874143",
+            "id": "rtb-048d7cbd223874143",
+            "owner_id": "771675725252",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-02f4cba7627f34c1e",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-rt",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-rt",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "rtb-048d7cbd223874143",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0d8051eccf397f774",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d56b75270413d601",
+            "subnet_id": "subnet-00f1d0bf8b9ab309e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "rtbassoc-0d8051eccf397f774",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.main",
+            "aws_nat_gateway.main",
+            "aws_route_table.private",
+            "aws_subnet.private",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-016db46ea1cd4c20d",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d56b75270413d601",
+            "subnet_id": "subnet-0263276e8f1d1c7bc",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "rtbassoc-016db46ea1cd4c20d",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.main",
+            "aws_nat_gateway.main",
+            "aws_route_table.private",
+            "aws_subnet.private",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0f4dbf3054c92b85c",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-048d7cbd223874143",
+            "subnet_id": "subnet-0c369f2a24181fc62",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "rtbassoc-0f4dbf3054c92b85c",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_route_table.public",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0b26d824b3176f4e5",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-048d7cbd223874143",
+            "subnet_id": "subnet-068a526063214463b",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "rtbassoc-0b26d824b3176f4e5",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_route_table.public",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "artifacts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::churn-service-mlflow-artifacts-771675725252",
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "bucket_domain_name": "churn-service-mlflow-artifacts-771675725252.s3.amazonaws.com",
+            "bucket_namespace": "global",
+            "bucket_prefix": "",
+            "bucket_region": "eu-west-2",
+            "bucket_regional_domain_name": "churn-service-mlflow-artifacts-771675725252.s3.eu-west-2.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [
+              {
+                "id": "f38502c2262961cb0c69131cbfb6abcd4f7184ac58530c3b66fe918e10981879",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3GKZC51ZF0DB4",
+            "id": "churn-service-mlflow-artifacts-771675725252",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "eu-west-2",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "aws_mlflow_s3_bucket",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "aws_mlflow_s3_bucket",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": true,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "artifacts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "id": "churn-service-mlflow-artifacts-771675725252",
+            "ignore_public_acls": true,
+            "region": "eu-west-2",
+            "restrict_public_buckets": true,
+            "skip_destroy": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.artifacts",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "artifacts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "expected_bucket_owner": "",
+            "id": "churn-service-mlflow-artifacts-771675725252",
+            "region": "eu-west-2",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "kms_master_key_id": "",
+                    "sse_algorithm": "AES256"
+                  }
+                ],
+                "blocked_encryption_types": [
+                  "SSE-C"
+                ],
+                "bucket_key_enabled": false
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "account_id": "771675725252",
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.artifacts",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "artifacts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "expected_bucket_owner": "",
+            "id": "churn-service-mlflow-artifacts-771675725252",
+            "mfa": null,
+            "region": "eu-west-2",
+            "versioning_configuration": [
+              {
+                "mfa_delete": "Disabled",
+                "status": "Enabled"
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "account_id": "771675725252",
+            "bucket": "churn-service-mlflow-artifacts-771675725252",
+            "region": "eu-west-2"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.artifacts",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group/sg-05078119336e41a66",
+            "description": "Managed by Terraform",
+            "egress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 5000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-06bfd728984176e9e"
+                ],
+                "self": false,
+                "to_port": 5000
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 8000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-03fd9d8ed6a539fec"
+                ],
+                "self": false,
+                "to_port": 8000
+              }
+            ],
+            "id": "sg-05078119336e41a66",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 5000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 5000
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              }
+            ],
+            "name": "churn-alb-sg",
+            "name_prefix": "",
+            "owner_id": "771675725252",
+            "region": "eu-west-2",
+            "revoke_rules_on_delete": false,
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sg-05078119336e41a66",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group/sg-03fd9d8ed6a539fec",
+            "description": "Managed by Terraform",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 443
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 5000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-06bfd728984176e9e"
+                ],
+                "self": false,
+                "to_port": 5000
+              }
+            ],
+            "id": "sg-03fd9d8ed6a539fec",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 8000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-05078119336e41a66"
+                ],
+                "self": false,
+                "to_port": 8000
+              }
+            ],
+            "name": "churn-api-sg",
+            "name_prefix": "",
+            "owner_id": "771675725252",
+            "region": "eu-west-2",
+            "revoke_rules_on_delete": false,
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sg-03fd9d8ed6a539fec",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group/sg-06bfd728984176e9e",
+            "description": "Managed by Terraform",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 443
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 5432,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-0cfa26ef00af0634f"
+                ],
+                "self": false,
+                "to_port": 5432
+              }
+            ],
+            "id": "sg-06bfd728984176e9e",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 5000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-03fd9d8ed6a539fec"
+                ],
+                "self": false,
+                "to_port": 5000
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 5000,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-05078119336e41a66"
+                ],
+                "self": false,
+                "to_port": 5000
+              }
+            ],
+            "name": "churn-mlflow-sg",
+            "name_prefix": "",
+            "owner_id": "771675725252",
+            "region": "eu-west-2",
+            "revoke_rules_on_delete": false,
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sg-06bfd728984176e9e",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "rds",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group/sg-0cfa26ef00af0634f",
+            "description": "Managed by Terraform",
+            "egress": [],
+            "id": "sg-0cfa26ef00af0634f",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 5432,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-06bfd728984176e9e"
+                ],
+                "self": false,
+                "to_port": 5432
+              }
+            ],
+            "name": "churn-rds-sg",
+            "name_prefix": "",
+            "owner_id": "771675725252",
+            "region": "eu-west-2",
+            "revoke_rules_on_delete": false,
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sg-0cfa26ef00af0634f",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_service_discovery_private_dns_namespace",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:servicediscovery:eu-west-2:771675725252:namespace/ns-6bs3kkgm7gv5ewkd",
+            "description": "",
+            "hosted_zone": "Z09973471C7NH30ZK3SGQ",
+            "id": "ns-6bs3kkgm7gv5ewkd",
+            "name": "churn.internal",
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {},
+            "vpc": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_service_discovery_service",
+      "name": "mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:servicediscovery:eu-west-2:771675725252:service/srv-cmben2qrqxa5bv3j",
+            "description": "",
+            "dns_config": [
+              {
+                "dns_records": [
+                  {
+                    "ttl": 10,
+                    "type": "A"
+                  }
+                ],
+                "namespace_id": "ns-6bs3kkgm7gv5ewkd",
+                "routing_policy": "MULTIVALUE"
+              }
+            ],
+            "force_destroy": false,
+            "health_check_config": [],
+            "health_check_custom_config": [],
+            "id": "srv-cmben2qrqxa5bv3j",
+            "name": "mlflow",
+            "namespace_id": "ns-6bs3kkgm7gv5ewkd",
+            "region": "eu-west-2",
+            "tags": {},
+            "tags_all": {},
+            "type": "DNS_HTTP"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_service_discovery_private_dns_namespace.main",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:subnet/subnet-00f1d0bf8b9ab309e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.0.11.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-00f1d0bf8b9ab309e",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "771675725252",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-11",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-11",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "subnet-00f1d0bf8b9ab309e",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:subnet/subnet-0263276e8f1d1c7bc",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2b",
+            "availability_zone_id": "euw2-az3",
+            "cidr_block": "10.0.12.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0263276e8f1d1c7bc",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "771675725252",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-12",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-12",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "subnet-0263276e8f1d1c7bc",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:subnet/subnet-0c369f2a24181fc62",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.0.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0c369f2a24181fc62",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "771675725252",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-1",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-1",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "subnet-0c369f2a24181fc62",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:subnet/subnet-068a526063214463b",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2b",
+            "availability_zone_id": "euw2-az3",
+            "cidr_block": "10.0.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-068a526063214463b",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "771675725252",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-2",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "churn-public-2",
+              "Project": "churn-service"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-06189750aecb15818"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "subnet-068a526063214463b",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:vpc/vpc-06189750aecb15818",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-001f4faca790ac9c2",
+            "default_route_table_id": "rtb-06c39106eb298e2dc",
+            "default_security_group_id": "sg-02782a3c152f17de9",
+            "dhcp_options_id": "dopt-072e8793ce7aa60df",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-06189750aecb15818",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-06c39106eb298e2dc",
+            "network_firewall_association": [],
+            "owner_id": "771675725252",
+            "region": "eu-west-2",
+            "tags": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "aws_vpc",
+              "Project": "churn-service"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "ManagedBy": "Terraform",
+              "Name": "aws_vpc",
+              "Project": "churn-service"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "vpc-06189750aecb15818",
+            "region": "eu-west-2"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "alb_to_api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0c59e4c6e6a6c7389",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 8000,
+            "id": "sgr-0c59e4c6e6a6c7389",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-03fd9d8ed6a539fec",
+            "region": "eu-west-2",
+            "security_group_id": "sg-05078119336e41a66",
+            "security_group_rule_id": "sgr-0c59e4c6e6a6c7389",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 8000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0c59e4c6e6a6c7389",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_security_group.api",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "alb_to_mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0c2e930f775e80763",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5000,
+            "id": "sgr-0c2e930f775e80763",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-06bfd728984176e9e",
+            "region": "eu-west-2",
+            "security_group_id": "sg-05078119336e41a66",
+            "security_group_rule_id": "sgr-0c2e930f775e80763",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0c2e930f775e80763",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_security_group.mlflow",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "api_https",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0292c7ab62ca85e3c",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 443,
+            "id": "sgr-0292c7ab62ca85e3c",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "eu-west-2",
+            "security_group_id": "sg-03fd9d8ed6a539fec",
+            "security_group_rule_id": "sgr-0292c7ab62ca85e3c",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 443
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0292c7ab62ca85e3c",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.api",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "api_to_mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0316bfa4e4c68fa06",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5000,
+            "id": "sgr-0316bfa4e4c68fa06",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-06bfd728984176e9e",
+            "region": "eu-west-2",
+            "security_group_id": "sg-03fd9d8ed6a539fec",
+            "security_group_rule_id": "sgr-0316bfa4e4c68fa06",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0316bfa4e4c68fa06",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.api",
+            "aws_security_group.mlflow",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "mlflow_https",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0411de5501fa84214",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 443,
+            "id": "sgr-0411de5501fa84214",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "eu-west-2",
+            "security_group_id": "sg-06bfd728984176e9e",
+            "security_group_rule_id": "sgr-0411de5501fa84214",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 443
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0411de5501fa84214",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.mlflow",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "mlflow_to_rds",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0b5c8507e99acf000",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5432,
+            "id": "sgr-0b5c8507e99acf000",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-0cfa26ef00af0634f",
+            "region": "eu-west-2",
+            "security_group_id": "sg-06bfd728984176e9e",
+            "security_group_rule_id": "sgr-0b5c8507e99acf000",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5432
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0b5c8507e99acf000",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.mlflow",
+            "aws_security_group.rds",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "alb_http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-076f98df84e8bcb4f",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 80,
+            "id": "sgr-076f98df84e8bcb4f",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "eu-west-2",
+            "security_group_id": "sg-05078119336e41a66",
+            "security_group_rule_id": "sgr-076f98df84e8bcb4f",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 80
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-076f98df84e8bcb4f",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "alb_mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-03a95c3dc00a37bda",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5000,
+            "id": "sgr-03a95c3dc00a37bda",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "eu-west-2",
+            "security_group_id": "sg-05078119336e41a66",
+            "security_group_rule_id": "sgr-03a95c3dc00a37bda",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-03a95c3dc00a37bda",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "api_from_alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-01adb9f9b3edf9d60",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 8000,
+            "id": "sgr-01adb9f9b3edf9d60",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-05078119336e41a66",
+            "region": "eu-west-2",
+            "security_group_id": "sg-03fd9d8ed6a539fec",
+            "security_group_rule_id": "sgr-01adb9f9b3edf9d60",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 8000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-01adb9f9b3edf9d60",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_security_group.api",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "mlflow_from_alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-055b64528294a171b",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5000,
+            "id": "sgr-055b64528294a171b",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-05078119336e41a66",
+            "region": "eu-west-2",
+            "security_group_id": "sg-06bfd728984176e9e",
+            "security_group_rule_id": "sgr-055b64528294a171b",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-055b64528294a171b",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_security_group.mlflow",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "mlflow_from_api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-04ea6c0e34434bf76",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5000,
+            "id": "sgr-04ea6c0e34434bf76",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-03fd9d8ed6a539fec",
+            "region": "eu-west-2",
+            "security_group_id": "sg-06bfd728984176e9e",
+            "security_group_rule_id": "sgr-04ea6c0e34434bf76",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5000
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-04ea6c0e34434bf76",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.api",
+            "aws_security_group.mlflow",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "rds_from_mlflow",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:771675725252:security-group-rule/sgr-0957063ddb4ccdb96",
+            "cidr_ipv4": null,
+            "cidr_ipv6": null,
+            "description": null,
+            "from_port": 5432,
+            "id": "sgr-0957063ddb4ccdb96",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": "sg-06bfd728984176e9e",
+            "region": "eu-west-2",
+            "security_group_id": "sg-0cfa26ef00af0634f",
+            "security_group_rule_id": "sgr-0957063ddb4ccdb96",
+            "tags": null,
+            "tags_all": {},
+            "to_port": 5432
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "771675725252",
+            "id": "sgr-0957063ddb4ccdb96",
+            "region": "eu-west-2"
+          },
+          "dependencies": [
+            "aws_security_group.mlflow",
+            "aws_security_group.rds",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
+

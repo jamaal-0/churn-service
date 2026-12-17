@@ -28,7 +28,7 @@ resource "aws_ecs_task_definition" "api" {
 
   container_definitions = jsonencode([{
     name  = "api"
-    image = "${aws_ecr_repository.api.repository_url}:${var.api_image_tag}"
+    image = "${data.aws_ecr_repository.api.repository_url}:${var.api_image_tag}"
 
     essential = true
 
@@ -81,7 +81,7 @@ resource "aws_ecs_task_definition" "mlflow" {
 
   container_definitions = jsonencode([{
     name  = "mlflow"
-    image = "${aws_ecr_repository.mlflow.repository_url}:${var.mlflow_image_tag}"
+    image = "${data.aws_ecr_repository.mlflow.repository_url}:${var.mlflow_image_tag}"
 
     essential = true
 
@@ -109,7 +109,7 @@ resource "aws_ecs_task_definition" "mlflow" {
       },
       {
         name  = "MLFLOW_ALLOWED_HOSTS"
-        value = "mlflow.churn.internal,${aws_lb.main.dns_name}:5000,10.0.11.*,10.0.12.*,127.0.0.1"
+        value = "mlflow.churn.internal:5000,${aws_lb.main.dns_name}:5000,10.0.11.*,10.0.12.*,127.0.0.1"
       }
     ]
 

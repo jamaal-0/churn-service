@@ -64,6 +64,7 @@ def start_server():
     port = os.getenv("MLFLOW_PORT", "5000")
 
     print("Starting MLflow tracking server...")
+    
 
     command = [
         "mlflow",
@@ -81,6 +82,9 @@ def start_server():
         "--allowed-hosts",
         allowed_hosts
     ]
+    print(f"DEBUG allowed_hosts: {allowed_hosts}", flush=True)
+
+    print(f"DEBUG MLflow command: {command}", flush=True)
 
     os.execvp(command[0], command)
 

@@ -9,11 +9,11 @@ output "alb_dns_name" {
 }
 
 output "ecr_api_repository" {
-  value = aws_ecr_repository.api.repository_url
+  value = data.aws_ecr_repository.api.repository_url
 }
 
 output "ecr_mlflow_repository" {
-  value = aws_ecr_repository.mlflow.repository_url
+  value = data.aws_ecr_repository.mlflow.repository_url
 }
 
 output "s3_artifact_bucket" {
