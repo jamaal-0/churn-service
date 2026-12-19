@@ -1,0 +1,12 @@
+the predicate is that the user query check happens at the api layer and the input is valid
+
+create state.py containing my state definition
+create workflow.py containing my stategraph 
+
+create my node 1 for input 
+create the test for node 1 
+
+create node 2 for intent classification and the conditional routing involved 
+create the testing for node 2 using langsmith with the example dataset 
+
+
