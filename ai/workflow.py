@@ -43,6 +43,7 @@ def customer_investigation_node(state:State):
 
 
 def general_knowledge_node(state:State):
+    #simple RAG 
     pass
 
 
