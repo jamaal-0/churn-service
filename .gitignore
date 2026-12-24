@@ -30,4 +30,4 @@ mlflow.db
 *.tfstate
 *.tfstate.*
 
-*.txt
+to-do-list.txt
