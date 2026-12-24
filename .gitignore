@@ -29,3 +29,5 @@ mlflow.db
 **/.terraform/*
 *.tfstate
 *.tfstate.*
+
+*.txt
