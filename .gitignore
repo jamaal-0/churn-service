@@ -30,4 +30,4 @@ mlflow.db
 *.tfstate
 *.tfstate.*
 
-to-do-list.txt
+/Users/v/Documents/churn-service/to-do-list.txt
